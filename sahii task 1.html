@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>KFC Delights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --kfc-red: #a3080b;
+      --kfc-black: #0f1822;
+      --kfc-cream: #fff1e2;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(180deg, var(--kfc-cream), #fff);
+      color: var(--kfc-black);
+      line-height: 1.6;
+      scroll-behavior: smooth; /* smooth scroll */
+    }
+
+    /* HEADER */
+    header {
+      background: url('https://images.pexels.com/photos/1600732/pexels-photo-1600732.jpeg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 5rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(163, 8, 11, 0.7), rgba(15, 24, 34, 0.7));
+    }
+
+    header h1 {
+      position: relative;
+      font-family: 'Pacifico', cursive;
+      font-size: 3.2rem;
+      z-index: 1;
+      text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6);
+      animation: fadeDown 1.5s ease;
+    }
+
+    @keyframes fadeDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* NAV BAR */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      background: var(--kfc-black);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav a {
+      color: var(--kfc-cream);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--kfc-red);
+      transform: scale(1.1);
+    }
+
+    nav a::after {
+      content: '';
+      width: 0;
+      height: 2px;
+      background: var(--kfc-red);
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 3rem;
+    }
+
+    .item-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .item-card:hover {
+      transform: translateY(-12px) scale(1.04);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .item-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .item-card:hover img {
+      transform: scale(1.15);
+    }
+
+    .item-content {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .item-content h3 {
+      margin: 0.6rem 0;
+      color: var(--kfc-red);
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+
+    .item-content p {
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+      color: #444;
+    }
+
+    .item-content button {
+      background: var(--kfc-red);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .item-content button:hover {
+      background: var(--kfc-black);
+      transform: translateY(-3px) scale(1.08);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--kfc-black);
+      color: var(--kfc-cream);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: transform 0.3s ease;
+    }
+
+    footer:hover {
+      transform: scale(1.02);
+    }
+
+    /* CART POPUP */
+    .cart-popup {
+      position: fixed;
+      top: 20px;
+      right: -400px;
+      background: var(--kfc-red);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      font-weight: 600;
+      transition: right 0.6s ease;
+      z-index: 1000;
+    }
+
+    .cart-popup.show {
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>KFC Delights</h1>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#specials">Specials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="gallery" id="menu">
+    <div class="item-card">
+      <img src="https://media.istockphoto.com/id/1627898137/photo/delicious-juicy-grilled-chicken-meat-bites-with-salt-spices-and-herbs.jpg?s=612x612&w=0&k=20&c=bJ2HptAJW7eWD8UfQnU8V6xJO1vtB1GLykA61gnB70I=" alt="Crispy Chicken">
+      <div class="item-content">
+        <h3>Crispy Chicken</h3>
+        <p>Signature crunch with 11 herbs & spices.</p>
+        <button onclick="addToCart('Crispy Chicken')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="item-card" id="specials">
+      <img src="https://media.istockphoto.com/id/1440784400/photo/top-view-of-french-fries-with-cheese-sauce-and-meat.jpg?s=612x612&w=0&k=20&c=ODao8KuPurKawafsU7Zt-D433u4dQ2N9iJLtI2mGmwI=" alt="Loaded Fries">
+      <div class="item-content">
+        <h3>Loaded Fries</h3>
+        <p>Smothered with cheese, gravy, and crispy bites.</p>
+        <button onclick="addToCart('Loaded Fries')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="item-card" id="contact">
+      <img src="https://media.istockphoto.com/id/1210033114/photo/burger.jpg?s=612x612&w=0&k=20&c=XnSj6HF-5eu6HqKb9z02tIOl2x6L6sV_zDk9D371Xrc=" alt="Zinger-Style Crispy Chicken Burger">
+      <div class="item-content">
+        <h3>Zinger Burger</h3>
+        <p>Spicy, crunchy, and absolutely unforgettable.</p>
+        <button onclick="addToCart('Zinger Burger')">Add to Cart</button>
+      </div>
+    </div>
+    <div class="item-card" id="contact">
+      <img src="https://media.istockphoto.com/id/2196729948/photo/a-close-up-of-chicken-wings-served-on-a-white-plate-with-hot-sauce-poured-over-them-on-black.webp?a=1&b=1&s=612x612&w=0&k=20&c=k5fnf3SY8mIVnaCdijuGlBwSizCoGoGY7g8KxmYSLgc=" alt="Chicken-Popcorn ">
+      <div class="item-content">
+        <h3>Chicken Popcorn</h3>
+        <p>Small bites, big flavor — the ultimate snack. </p>
+        <button onclick="addToCart('Chicke popcorn')">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 KFC — Finger-Lickin' Good!
+  </footer>
+
+  <!-- CART POPUP -->
+  <div class="cart-popup" id="cartPopup">Item added to cart!</div>
+
+  <script>
+    function addToCart(item) {
+      const popup = document.getElementById('cartPopup');
+      popup.textContent = item + " added to cart!";
+      popup.classList.add('show');
+
+      // hide after 3 seconds
+      setTimeout(() => {
+        popup.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
